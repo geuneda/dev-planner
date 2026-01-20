@@ -110,8 +110,9 @@ function App() {
 
       {/* Main Editor Area */}
       <div className="flex-1 flex flex-col">
-        {/* Header */}
-        <header className="h-12 bg-[#252526] border-b border-[#3c3c3c] flex items-center justify-between px-4 drag-region">
+        {/* macOS 타이틀바 공간 + Header */}
+        <header className="pt-10 bg-[#252526] border-b border-[#3c3c3c]">
+          <div className="h-12 flex items-center justify-between px-4">
           <div className="flex items-center gap-3">
             <h1 className="text-sm font-medium text-gray-300">
               {currentFile ? files.find(f => f.path === currentFile)?.name || 'Untitled' : 'Dev Planner'}
@@ -137,6 +138,7 @@ function App() {
             >
               AI 분석
             </button>
+          </div>
           </div>
         </header>
 

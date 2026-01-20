@@ -2,7 +2,7 @@
   "name": "dev-planner",
   "version": "1.0.0",
   "description": "개발 기획 분석 도구 - 로컬 LLM을 활용한 기획 검토",
-  "main": "dist/main/index.js",
+  "main": "dist/main/main/index.js",
   "scripts": {
     "dev": "concurrently \"npm run dev:renderer\" \"npm run dev:electron\"",
     "dev:renderer": "vite",

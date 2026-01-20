@@ -47,6 +47,9 @@ function Sidebar({ files, currentFile, onFileSelect, onCreateFile, onDeleteFile 
 
   return (
     <aside className="w-64 bg-[#252526] border-r border-[#3c3c3c] flex flex-col">
+      {/* macOS 트래픽 라이트 버튼 공간 */}
+      <div className="h-10 bg-[#252526] drag-region" />
+
       {/* Header */}
       <div className="h-12 px-4 flex items-center justify-between border-b border-[#3c3c3c]">
         <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">

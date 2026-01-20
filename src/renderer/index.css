@@ -40,3 +40,13 @@ body {
 .monaco-editor .margin {
   background-color: #1e1e1e !important;
 }
+
+/* macOS 창 드래그 영역 */
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.drag-region button,
+.drag-region input {
+  -webkit-app-region: no-drag;
+}
