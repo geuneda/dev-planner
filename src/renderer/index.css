@@ -13,40 +13,66 @@ html, body, #root {
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  background-color: #1e1e1e;
-  color: #e0e0e0;
+  background-color: #09090b;
+  color: #fafafa;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #2d2d2d;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #555;
-  border-radius: 4px;
+  background: #3f3f46;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #666;
+  background: #52525b;
 }
 
-/* Monaco Editor 커스텀 */
-.monaco-editor .margin {
-  background-color: #1e1e1e !important;
+/* Monaco Editor */
+.monaco-editor,
+.monaco-editor .margin,
+.monaco-editor-background {
+  background-color: #09090b !important;
 }
 
-/* macOS 창 드래그 영역 */
+.monaco-editor .scroll-decoration {
+  box-shadow: none !important;
+}
+
+/* macOS Window Drag Region */
 .drag-region {
   -webkit-app-region: drag;
 }
 
 .drag-region button,
-.drag-region input {
+.drag-region input,
+.drag-region a,
+.no-drag {
   -webkit-app-region: no-drag;
+}
+
+/* Selection */
+::selection {
+  background-color: rgba(99, 102, 241, 0.3);
+}
+
+/* Focus outline */
+:focus-visible {
+  outline: 2px solid rgba(99, 102, 241, 0.5);
+  outline-offset: 2px;
+}
+
+/* Smooth transitions */
+* {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import Sidebar from './components/Sidebar'
 import Editor from './components/Editor'
 import AIPanel from './components/AIPanel'
@@ -98,7 +98,7 @@ function App() {
   }, [currentFile, content])
 
   return (
-    <div className="flex h-screen bg-[#1e1e1e]">
+    <div className="flex h-screen bg-zinc-950 text-zinc-100 font-sans">
       {/* Sidebar */}
       <Sidebar
         files={files}
@@ -108,43 +108,69 @@ function App() {
         onDeleteFile={handleDeleteFile}
       />
 
-      {/* Main Editor Area */}
-      <div className="flex-1 flex flex-col">
-        {/* macOS 타이틀바 공간 + Header */}
-        <header className="pt-10 bg-[#252526] border-b border-[#3c3c3c]">
-          <div className="h-12 flex items-center justify-between px-4">
-          <div className="flex items-center gap-3">
-            <h1 className="text-sm font-medium text-gray-300">
-              {currentFile ? files.find(f => f.path === currentFile)?.name || 'Untitled' : 'Dev Planner'}
-            </h1>
-            {!isSaved && <span className="text-xs text-yellow-500">● 저장되지 않음</span>}
+      {/* Main Content */}
+      <div className="flex-1 flex flex-col min-w-0 bg-zinc-950">
+        {/* Header */}
+        <header className="h-14 mt-6 pl-4 flex items-center justify-between border-b border-zinc-800/50 bg-zinc-950/80 backdrop-blur-sm z-10 drag-region" style={{ paddingRight: '60px' }}>
+
+          {/* Left - Status */}
+          <div className="w-1/3 flex items-center gap-2">
+            {!isSaved && currentFile && (
+              <span className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-orange-500/10 text-orange-400 text-[10px] font-medium border border-orange-500/20">
+                <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse"></span>
+                Unsaved
+              </span>
+            )}
           </div>
-          <div className="flex items-center gap-2">
+
+          {/* Center Title */}
+          <div className="w-1/3 flex justify-center">
+            <h1 className="text-sm font-semibold text-zinc-200 truncate opacity-90">
+              {currentFile
+                ? files.find(f => f.path === currentFile)?.name || 'Untitled'
+                : <span className="text-zinc-600">Dev Planner</span>}
+            </h1>
+          </div>
+
+          {/* Right Actions */}
+          <div className="w-1/3 flex items-center justify-end gap-2">
             <button
               onClick={handleSave}
               disabled={!currentFile || isSaved}
-              className="px-3 py-1.5 text-xs bg-[#0e639c] hover:bg-[#1177bb] disabled:bg-[#3c3c3c] disabled:text-gray-500 rounded transition-colors"
+              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-all duration-200 ${
+                !currentFile || isSaved
+                  ? 'text-zinc-600 bg-transparent'
+                  : 'text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-500/20'
+              }`}
             >
-              저장
+              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+              </svg>
+              <span>저장</span>
             </button>
+
+            <div className="h-4 w-px bg-zinc-800 mx-1"></div>
+
             <button
               onClick={() => setShowAIPanel(!showAIPanel)}
               disabled={!currentFile}
-              className={`px-3 py-1.5 text-xs rounded transition-colors ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-all duration-200 border ${
                 showAIPanel
-                  ? 'bg-[#4ec9b0] text-black'
-                  : 'bg-[#0e639c] hover:bg-[#1177bb] disabled:bg-[#3c3c3c] disabled:text-gray-500'
-              }`}
+                  ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
+                  : 'bg-zinc-900 text-zinc-400 border-zinc-800 hover:bg-zinc-800 hover:text-zinc-200 hover:border-zinc-700'
+              } disabled:opacity-50 disabled:cursor-not-allowed`}
             >
-              AI 분석
+              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              <span>AI 분석</span>
             </button>
-          </div>
           </div>
         </header>
 
-        {/* Editor + AI Panel */}
-        <div className="flex-1 flex overflow-hidden">
-          <div className={`flex-1 ${showAIPanel ? 'w-1/2' : 'w-full'}`}>
+        {/* Editor + AI Panel Container */}
+        <div className="flex-1 flex overflow-hidden relative">
+          <div className={`flex-1 transition-all duration-300 ease-in-out ${showAIPanel ? 'mr-0' : ''}`}>
             <Editor
               content={content}
               onChange={handleContentChange}
@@ -152,8 +178,9 @@ function App() {
             />
           </div>
 
+          {/* AI Panel */}
           {showAIPanel && currentFile && (
-            <div className="w-1/2 border-l border-[#3c3c3c]">
+            <div className="w-[400px] border-l border-zinc-800 bg-zinc-900 shadow-2xl z-20">
               <AIPanel
                 content={content}
                 onAppendToDocument={handleAppendToDocument}
