@@ -15,6 +15,7 @@ function App() {
   const [content, setContent] = useState<string>('')
   const [isSaved, setIsSaved] = useState(true)
   const [showAIPanel, setShowAIPanel] = useState(false)
+  const [triggerAnalysis, setTriggerAnalysis] = useState(false)
 
   const loadFiles = useCallback(async () => {
     const fileList = await window.electronAPI.listFiles()
@@ -80,8 +81,8 @@ function App() {
     }
   }
 
-  const handleAppendToDocument = (text: string) => {
-    setContent(prev => prev + '\n\n' + text)
+  const handleUpdateDocument = (newContent: string) => {
+    setContent(newContent)
     setIsSaved(false)
   }
 
@@ -152,7 +153,14 @@ function App() {
             <div className="h-4 w-px bg-zinc-800 mx-1"></div>
 
             <button
-              onClick={() => setShowAIPanel(!showAIPanel)}
+              onClick={() => {
+                if (!showAIPanel) {
+                  setShowAIPanel(true)
+                  setTriggerAnalysis(true)
+                } else {
+                  setShowAIPanel(false)
+                }
+              }}
               disabled={!currentFile}
               className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-all duration-200 border ${
                 showAIPanel
@@ -183,7 +191,9 @@ function App() {
             <div className="w-[400px] border-l border-zinc-800 bg-zinc-900 shadow-2xl z-20">
               <AIPanel
                 content={content}
-                onAppendToDocument={handleAppendToDocument}
+                onUpdateDocument={handleUpdateDocument}
+                triggerAnalysis={triggerAnalysis}
+                onAnalysisTriggered={() => setTriggerAnalysis(false)}
               />
             </div>
           )}
